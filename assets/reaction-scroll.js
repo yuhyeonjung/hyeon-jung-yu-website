@@ -1,14 +1,12 @@
-const track = document.querySelector('.reaction-track');
-const panel = track.querySelector('.hero-panel');
-const copy = panel.querySelector('.hero-copy');
-const figure = track.querySelector('.hero-figure');
-const scene = figure.querySelector('.reaction-scene');
-const hint = figure.querySelector('.reaction-hint');
+const home = document.querySelector('.home-main');
+const researchHeading = home.querySelector('#home-research-title');
+const scene = home.querySelector('.reaction-scene');
 const nitrogen = scene.querySelector('.reaction-nitrogen');
 const ammonia = scene.querySelector('.reaction-ammonia');
 const site = scene.querySelector('.reaction-site');
 const bond = scene.querySelector('.reaction-bond');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const narrowLayout = window.matchMedia('(max-width: 760px)');
 
 const clamp = (value) => Math.min(1, Math.max(0, value));
 const mix = (start, end, progress) => start + (end - start) * progress;
@@ -27,14 +25,9 @@ function place(molecule, x, y, angle, scale, opacity) {
 }
 
 function draw() {
-  const figureIsSticky = getComputedStyle(figure).position === 'sticky';
-  const anchor = figureIsSticky ? figure : panel;
-  const precedingHeight = figureIsSticky ? copy.offsetHeight : 0;
-  const stickyTop = Number.parseFloat(getComputedStyle(anchor).top);
-  const anchorStart = track.getBoundingClientRect().top + precedingHeight;
-  const leadIn = Math.min(80, document.documentElement.clientHeight * .12);
-  const travel = track.offsetHeight - precedingHeight - anchor.offsetHeight;
-  const progress = clamp((stickyTop + leadIn - anchorStart) / (travel + leadIn));
+  const researchTop = window.scrollY + researchHeading.getBoundingClientRect().top;
+  const animationEnd = Math.max(1, researchTop - document.documentElement.clientHeight * .9);
+  const progress = clamp(window.scrollY / animationEnd);
 
   const approach = ease(.02, .43, progress);
   const orient = ease(.14, .43, progress);
@@ -42,7 +35,9 @@ function draw() {
   const release = ease(.60, .94, progress);
 
   // Coordinates use percentages of the uncropped Blender camera frame.
-  place(nitrogen, mix(22.5, 53.3, approach), mix(27, 43.7, approach) + 4 * Math.sin(Math.PI * approach),
+  const initialX = narrowLayout.matches ? 22.5 : 46;
+  const initialY = narrowLayout.matches ? 27 : 20;
+  place(nitrogen, mix(initialX, 53.3, approach), mix(initialY, 43.7, approach) + 4 * Math.sin(Math.PI * approach),
     101 * orient, mix(1, .88, orient), 1 - ease(.54, .64, progress));
   nitrogen.style.setProperty('--label-opacity', 1 - ease(.18, .34, progress));
 
@@ -68,9 +63,8 @@ function scheduleDraw() {
 
 function syncMotionPreference() {
   const enabled = assetsReady && !reducedMotion.matches;
-  track.classList.toggle('is-animated', enabled);
+  home.classList.toggle('is-animated', enabled);
   scene.hidden = !enabled;
-  hint.hidden = !enabled;
   if (enabled) draw();
 }
 
