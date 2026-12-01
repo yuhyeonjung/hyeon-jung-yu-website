@@ -6,7 +6,7 @@
   <meta name="description" content="Education, research experience, and contact details for Hyeon Jung Yu.">
   <meta name="theme-color" content="#f9fafc">
   <title>Profile | Hyeon Jung Yu</title>
-  <link rel="stylesheet" href="assets/site.css?v=etc-layout">
+  <link rel="stylesheet" href="assets/site.css?v=research-editor">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -18,6 +18,7 @@
         <a href="profile.html" aria-current="page">Profile</a>
         <a href="research.html">Research Interests</a>
         <a href="work.html">Ongoing Work</a>
+        <a href="publications.html">Publications &amp; Presentations</a>
         <a href="etc.html">Etc</a>
       </nav>
       <a class="button header-cv" href="assets/hyeon-jung-yu-cv.pdf" aria-label="Curriculum vitae (PDF)"><span class="doc-icon" aria-hidden="true"></span>CV</a>
@@ -25,33 +26,132 @@
   </header>
 
   <main id="main" class="wrap">
-    <div class="page-intro"><h1>Profile</h1><p>I am an M.S. student in chemical engineering at Chonnam National University and a student researcher in Prof. Yong Il Park’s Functional Nanomaterials Lab. My work combines nanomaterial synthesis, characterization, and the study of reaction mechanisms.</p></div>
-    <section class="content-section" aria-labelledby="education-title">
-      <h2 id="education-title">Education</h2>
-      <ul class="detail-list list-with-dates"><li><p class="item-time">Mar 2025 – Feb 2027 (expected)</p><div><h3>M.S. in Chemical Engineering</h3><p>Chonnam National University · Gwangju, South Korea</p></div></li>
-<li><p class="item-time">Mar 2019 – Feb 2025</p><div><h3>B.E. in Chemical Engineering</h3><p>Chonnam National University · Gwangju, South Korea</p></div></li></ul>
+    <div class="page-intro profile-intro" data-edit-group="Introduction">
+      <h1 data-edit-text="Page title">Profile</h1>
+      <div class="profile-identity">
+        <figure class="profile-portrait" data-edit-media="Profile photo">
+          <img alt="Hyeon Jung Yu" hidden>
+          <span class="profile-initials" aria-hidden="true">HY</span>
+        </figure>
+        <div class="profile-bio">
+          <p data-edit-detail="First sentence">I am an M.S. student in chemical engineering at Chonnam National University and a student researcher in Prof. Yong Il Park’s Functional Nanomaterials Lab.</p>
+          <p data-edit-detail="Second sentence">My work combines nanomaterial synthesis, characterization, and the study of reaction mechanisms.</p>
+        </div>
+      </div>
+    </div>
+    <section class="content-section" id="education">
+      <h2>Education</h2>
+      <ul class="detail-list list-with-dates" data-edit-repeat="Education">
+        <li data-edit-item>
+          <p class="item-time" data-edit-text="Date or period">Mar 2025 – Feb 2027 (expected)</p>
+          <div>
+            <h3 data-edit-text="Title">M.S. in Chemical Engineering</h3>
+            <p data-edit-detail="Description">Chonnam National University · Gwangju, South Korea</p>
+          </div>
+        </li>
+        <li data-edit-item>
+          <p class="item-time" data-edit-text="Date or period">Mar 2019 – Feb 2025</p>
+          <div>
+            <h3 data-edit-text="Title">B.E. in Chemical Engineering</h3>
+            <p data-edit-detail="Description">Chonnam National University · Gwangju, South Korea</p>
+          </div>
+        </li>
+        <template><li data-edit-item>
+            <p class="item-time" data-edit-text="Date or period"></p>
+            <div>
+              <h3 data-edit-text="Title"></h3>
+              <p data-edit-detail="Description"></p>
+            </div>
+          </li></template>
+      </ul>
     </section>
-    <section class="content-section" aria-labelledby="experience-title">
-      <h2 id="experience-title">Research &amp; Academic Experience</h2>
-      <ul class="detail-list list-with-dates"><li><p class="item-time">Nov 2022 – present</p><div><h3>Student Researcher · Functional Nanomaterials Lab</h3><p>Chonnam National University · Gwangju, South Korea</p></div></li>
-<li><p class="item-time">Jan 2024</p><div><h3>Visiting Student Researcher · KIST Europe</h3><p>Reviewed European electrolysis research and participated in work on ionic liquid electrolytes in Saarbrücken, Germany.</p></div></li>
-<li><p class="item-time">Jul 2023</p><div><h3>Exchange Student · University of Nevada, Las Vegas</h3><p>Took introductory coursework in Python for AI and American culture.</p></div></li></ul>
+    <section class="content-section" id="experience">
+      <h2>Research &amp; Academic Experience</h2>
+      <ul class="detail-list list-with-dates" data-edit-repeat="Research &amp; Academic Experience">
+        <li data-edit-item>
+          <p class="item-time" data-edit-text="Date or period">Nov 2022 – present</p>
+          <div>
+            <h3 data-edit-text="Title">Student Researcher · Functional Nanomaterials Lab</h3>
+            <p class="experience-meta" data-edit-text="Institution and location">Chonnam National University · Gwangju, South Korea</p>
+            <p data-edit-detail="Description">Conduct research on nanomaterial synthesis, characterization, and reaction mechanisms.</p>
+          </div>
+        </li>
+        <li data-edit-item>
+          <p class="item-time" data-edit-text="Date or period">Jan 2024</p>
+          <div>
+            <h3 data-edit-text="Title">Visiting Student Researcher · KIST Europe</h3>
+            <p class="experience-meta" data-edit-text="Institution and location">Korea Institute of Science and Technology Europe · Saarbrücken, Germany</p>
+            <p data-edit-detail="Description">Reviewed European electrolysis research and contributed to work on ionic liquid electrolytes.</p>
+          </div>
+        </li>
+        <li data-edit-item>
+          <p class="item-time" data-edit-text="Date or period">Jul 2023</p>
+          <div>
+            <h3 data-edit-text="Title">Exchange Student · UNLV</h3>
+            <p class="experience-meta" data-edit-text="Institution and location">University of Nevada, Las Vegas · Las Vegas, United States</p>
+            <p data-edit-detail="Description">Completed introductory coursework in Python for AI and American culture.</p>
+          </div>
+        </li>
+        <template><li data-edit-item>
+            <p class="item-time" data-edit-text="Date or period"></p>
+            <div>
+              <h3 data-edit-text="Title"></h3>
+              <p class="experience-meta" data-edit-text="Institution and location"></p>
+              <p data-edit-detail="Description"></p>
+            </div>
+          </li></template>
+      </ul>
     </section>
-    <section class="content-section" aria-labelledby="awards-title">
-      <h2 id="awards-title">Selected Honors</h2>
-      <ul class="detail-list list-with-dates"><li><p class="item-time">Nov 2026</p><div><h3>Best Oral Presentation Award</h3><p>Yongbong Academic Festival – Graduate Fair</p></div></li>
-<li><p class="item-time">Aug 2025 &amp; Aug 2026</p><div><h3>Excellence Award</h3><p>BK21 FOUR Outstanding Graduate Student Fellowship</p></div></li>
-<li><p class="item-time">May 2026</p><div><h3>Excellent Paper Presentation Award</h3><p>Korean Society of Industrial and Engineering Chemistry Spring Meeting and Conference</p></div></li>
-<li><p class="item-time">Oct 2022</p><div><h3>Grand Prize</h3><p>KIChE Undergraduate Creative Design Competition</p></div></li></ul>
+    <section class="content-section" id="awards">
+      <h2>Awards &amp; Honors <span class="heading-note">(selected)</span></h2>
+      <ul class="detail-list list-with-dates" data-edit-repeat="Awards &amp; Honors">
+        <li data-edit-item>
+          <p class="item-time" data-edit-text="Date or period">Nov 2026</p>
+          <div>
+            <h3 data-edit-text="Title">Best Oral Presentation Award</h3>
+            <p data-edit-detail="Description">Yongbong Academic Festival – Graduate Fair</p>
+          </div>
+        </li>
+        <li data-edit-item>
+          <p class="item-time" data-edit-text="Date or period">Aug 2025 &amp; Aug 2026</p>
+          <div>
+            <h3 data-edit-text="Title">Excellence Award</h3>
+            <p data-edit-detail="Description">BK21 FOUR Outstanding Graduate Student Fellowship</p>
+          </div>
+        </li>
+        <li data-edit-item>
+          <p class="item-time" data-edit-text="Date or period">May 2026</p>
+          <div>
+            <h3 data-edit-text="Title">Excellent Paper Presentation Award</h3>
+            <p data-edit-detail="Description">Korean Society of Industrial and Engineering Chemistry Spring Meeting and Conference</p>
+          </div>
+        </li>
+        <li data-edit-item>
+          <p class="item-time" data-edit-text="Date or period">Oct 2022</p>
+          <div>
+            <h3 data-edit-text="Title">Grand Prize</h3>
+            <p data-edit-detail="Description">KIChE Undergraduate Creative Design Competition</p>
+          </div>
+        </li>
+        <template><li data-edit-item>
+            <p class="item-time" data-edit-text="Date or period"></p>
+            <div>
+              <h3 data-edit-text="Title"></h3>
+              <p data-edit-detail="Description"></p>
+            </div>
+          </li></template>
+      </ul>
     </section>
-    <section class="content-section" aria-labelledby="contact-title">
-      <h2 id="contact-title">Contact</h2>
-      <p><a href="mailto:yuhyeonjoong@jnu.ac.kr">yuhyeonjoong@jnu.ac.kr</a></p>
-      <nav class="profile-links" aria-label="Researcher profiles">
-        <a href="assets/hyeon-jung-yu-cv.pdf">Curriculum Vitae (PDF)</a>
-        <a href="https://scholar.google.com/citations?user=1AFl2RMAAAAJ&amp;hl=en">Google Scholar</a>
-        <a href="https://www.linkedin.com/in/hyeon-jung-yu/">LinkedIn</a>
-      </nav>
+    <section class="content-section" id="contact">
+      <h2>Contact</h2>
+      <div data-edit-group="Contact">
+        <p><a data-edit-text="Email address" data-edit-url="Email link" href="mailto:yuhyeonjoong@jnu.ac.kr">yuhyeonjoong@jnu.ac.kr</a></p>
+        <nav class="profile-links" aria-label="Researcher profiles">
+          <a data-edit-text="Curriculum Vitae (PDF) label" data-edit-url="Curriculum Vitae (PDF) link" href="assets/hyeon-jung-yu-cv.pdf">Curriculum Vitae (PDF)</a>
+          <a data-edit-text="Google Scholar label" data-edit-url="Google Scholar link" href="https://scholar.google.com/citations?user=1AFl2RMAAAAJ&amp;hl=en">Google Scholar</a>
+          <a data-edit-text="LinkedIn label" data-edit-url="LinkedIn link" href="https://www.linkedin.com/in/hyeon-jung-yu/">LinkedIn</a>
+        </nav>
+      </div>
     </section>
   </main>
   <footer class="site-footer">
@@ -64,6 +164,7 @@
         <a href="mailto:yuhyeonjoong@jnu.ac.kr">Email</a>
         <a href="https://scholar.google.com/citations?user=1AFl2RMAAAAJ&amp;hl=en">Google Scholar</a>
         <a href="https://www.linkedin.com/in/hyeon-jung-yu/">LinkedIn</a>
+        <a href="editor.html?page=profile">Site editor</a>
       </nav>
     </div>
   </footer>

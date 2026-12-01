@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <title>Site editor | Hyeon Jung Yu</title>
+  <link rel="stylesheet" href="assets/site.css?v=research-editor">
+  <link rel="stylesheet" href="assets/site-editor.css">
+  <script src="assets/site-editor.js" type="module"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap editor-header">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Hyeon Jung Yu</a>
+      <a href="index.html">홈페이지</a>
+    </div>
+  </header>
+  <main class="wrap editor-main">
+    <div class="page-intro">
+      <h1>Site editor</h1>
+      <p>페이지의 글과 그림을 수정하고 GitHub Pages에 게시할 수 있습니다.</p>
+    </div>
+    <form id="owner-form" class="editor-panel">
+      <label class="editor-field">
+        <span>소유자 계정의 GitHub 토큰</span>
+        <input id="owner-token" type="password" autocomplete="off" spellcheck="false" required>
+      </label>
+      <button type="submit" class="button button-primary">편집 열기</button>
+      <p>이 화면을 열어 둔 동안에만 토큰을 사용합니다.</p>
+      <details>
+        <summary>처음 사용하는 경우</summary>
+        <ol>
+          <li><code>yuhyeonjung</code> 계정으로 로그인하고 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub 토큰 발급 화면</a>을 엽니다.</li>
+          <li><strong>Only select repositories</strong>에서 <code>hyeon-jung-yu-website</code>를 선택합니다.</li>
+          <li><strong>Repository permissions</strong>의 <strong>Contents</strong>를 <strong>Read and write</strong>로 지정하고 발급합니다.</li>
+          <li>발급한 토큰을 이 화면에 붙여넣습니다.</li>
+        </ol>
+      </details>
+    </form>
+    <p id="editor-status" class="editor-status" role="status" aria-live="polite"></p>
+    <form id="editor-form" hidden>
+      <div class="editor-toolbar">
+        <label class="editor-field">
+          <span>편집할 페이지</span>
+          <select id="page-select"></select>
+        </label>
+        <div class="editor-actions">
+          <button class="button" id="sign-out" type="button">편집 닫기</button>
+          <button class="button button-primary" id="publish" type="submit" disabled>저장 및 게시</button>
+        </div>
+      </div>
+      <div id="editor-content"></div>
+    </form>
+  </main>
+</body>
+</html>
