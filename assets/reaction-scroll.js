@@ -1,11 +1,49 @@
-const home = document.querySelector('.home-main');
-const scene = home.querySelector('.reaction-scene');
-const nitrogen = scene.querySelector('.reaction-nitrogen');
-const ammonia = scene.querySelector('.reaction-ammonia');
-const site = scene.querySelector('.reaction-site');
-const bond = scene.querySelector('.reaction-bond');
+const scene = document.querySelector('.reaction-scene');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const narrowLayout = window.matchMedia('(max-width: 760px)');
+
+// Coordinates are percentages of the Blender camera frame, including the two lattice sites.
+const paths = {
+  far: {
+    entry: [58, 27],
+    bindingPoint: [68.9, 44.7],
+    releasePoint: [69.1, 46.8],
+    nitrogenSize: .276,
+    approach: [.08, .49],
+    conversion: [.585, .665],
+    products: [
+      { destination: [70, 14], size: .46, departure: [.62, .96], arc: 2, angle: -29 },
+      { destination: [92, 15.7], size: .30, departure: [.70, 1], arc: 3, angle: 26 },
+    ],
+  },
+  near: {
+    entry: [46, 20],
+    mobileEntry: [22.5, 27],
+    bindingPoint: [53.3, 43.7],
+    releasePoint: [54.2, 48.6],
+    nitrogenSize: .92,
+    approach: [.02, .42],
+    conversion: [.52, .61],
+    products: [
+      { destination: [82, 24.5], size: 1, departure: [.55, .98], arc: 4, angle: -27 },
+      { destination: [87.6, 43.2], size: .68, departure: [.645, 1], arc: 2.5, angle: 22 },
+    ],
+  },
+};
+
+const branches = [...scene.querySelectorAll('.reaction-branch')].map((layer) => {
+  const path = paths[layer.dataset.depth];
+  return {
+    path,
+    nitrogen: layer.querySelector('.reaction-nitrogen'),
+    site: layer.querySelector('.reaction-site'),
+    bond: layer.querySelector('.reaction-bond'),
+    products: [...layer.querySelectorAll('.reaction-ammonia')].map((molecule, index) => ({
+      molecule,
+      ...path.products[index],
+    })),
+  };
+});
 
 const clamp = (value) => Math.min(1, Math.max(0, value));
 const mix = (start, end, progress) => start + (end - start) * progress;
@@ -23,27 +61,38 @@ function place(molecule, x, y, angle, scale, opacity) {
   molecule.style.opacity = opacity;
 }
 
+function drawBranch(branch, progress) {
+  const { path, nitrogen, site, bond, products } = branch;
+  const [approachStart, approachEnd] = path.approach;
+  const [conversionStart, conversionEnd] = path.conversion;
+  const approach = ease(approachStart, approachEnd, progress);
+  const orient = ease(approachStart + .11, approachEnd, progress);
+  const converted = ease(conversionStart, conversionEnd, progress);
+  const bonded = ease(approachEnd - .10, approachEnd, progress) * (1 - converted);
+  const [entryX, entryY] = narrowLayout.matches && path.mobileEntry ? path.mobileEntry : path.entry;
+  const [bindX, bindY] = path.bindingPoint;
+
+  place(nitrogen, mix(entryX, bindX, approach), mix(entryY, bindY, approach) + 3 * Math.sin(Math.PI * approach),
+    101 * orient, path.nitrogenSize, 1 - converted);
+  site.style.opacity = .64 * bonded;
+  bond.style.opacity = bonded;
+
+  const [releaseX, releaseY] = path.releasePoint;
+  for (const { molecule, destination, size, departure, arc, angle } of products) {
+    const [departureStart, departureEnd] = departure;
+    const [endX, endY] = destination;
+    const release = ease(departureStart, departureEnd, progress);
+    const opacity = ease(departureStart - .035, departureStart + .06, progress);
+    place(molecule, mix(releaseX, endX, release), mix(releaseY, endY, release) - arc * Math.sin(Math.PI * release),
+      angle * (1 - release), size, opacity);
+  }
+}
+
 function draw() {
   const page = document.documentElement;
   const scrollRange = page.scrollHeight - page.clientHeight;
   const progress = scrollRange > 0 ? clamp(window.scrollY / scrollRange) : 1;
-
-  const approach = ease(.02, .43, progress);
-  const orient = ease(.14, .43, progress);
-  const adsorbed = ease(.32, .43, progress) * (1 - ease(.59, .72, progress));
-  const release = ease(.60, 1, progress);
-
-  // Coordinates use percentages of the uncropped Blender camera frame.
-  const initialX = narrowLayout.matches ? 22.5 : 46;
-  const initialY = narrowLayout.matches ? 27 : 20;
-  place(nitrogen, mix(initialX, 53.3, approach), mix(initialY, 43.7, approach) + 4 * Math.sin(Math.PI * approach),
-    101 * orient, mix(1, .88, orient), 1 - ease(.54, .64, progress));
-
-  place(ammonia, mix(54, 81.3, release), mix(47.6, 27.4, release) + 3.6 * Math.sin(Math.PI * release),
-    -27 * (1 - release), mix(.76, 1, release), ease(.55, .66, progress));
-
-  site.style.opacity = .64 * adsorbed;
-  bond.style.opacity = adsorbed * (1 - ease(.54, .63, progress));
+  for (const branch of branches) drawBranch(branch, progress);
 }
 
 let assetsReady = false;

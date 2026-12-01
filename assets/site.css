@@ -148,7 +148,7 @@ p { text-wrap: pretty; }
   --home-body: #e0ebf8;
   --home-accent: #d2e7ff;
   --home-line: #c5d9f063;
-  --home-surface: #122841b3;
+  --home-surface: rgb(18 40 65 / 50%);
   isolation: isolate;
   background: var(--home-ground);
   color: var(--home-ink);
@@ -221,6 +221,7 @@ p { text-wrap: pretty; }
 }
 .reaction-poster, .reaction-support { width: 100%; height: auto; }
 .reaction-scene { position: absolute; inset: 0; pointer-events: none; }
+.reaction-branch { position: absolute; inset: 0; }
 .reaction-molecule {
   position: absolute;
   width: var(--sprite-width);
@@ -252,6 +253,8 @@ p { text-wrap: pretty; }
   background: linear-gradient(90deg, #9c624f, #c27d69, #915548);
   transform: rotate(-7deg);
 }
+.reaction-branch[data-depth="far"] .reaction-site { top: 49.3%; left: 69.1%; width: 7%; }
+.reaction-branch[data-depth="far"] .reaction-bond { top: 46.4%; left: 68.9%; width: .29%; height: 2.5%; }
 .home-section { padding-block: 35px 40px; border-top: 1px solid var(--home-line); }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
 .section-title, .content-section h2 { font: 600 clamp(1.75rem, 3vw, 2.45rem)/1.17 var(--font); letter-spacing: -.035em; }
