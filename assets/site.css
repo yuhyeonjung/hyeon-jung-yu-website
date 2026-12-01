@@ -148,7 +148,7 @@ p { text-wrap: pretty; }
   --home-body: #e0ebf8;
   --home-accent: #d2e7ff;
   --home-line: #c5d9f063;
-  --home-surface: #122841d9;
+  --home-surface: #122841b3;
   isolation: isolate;
   background: var(--home-ground);
   color: var(--home-ink);
@@ -175,10 +175,8 @@ p { text-wrap: pretty; }
 
 .home-content { position: relative; z-index: 1; }
 .hero {
-  min-height: calc(100svh - 77px);
   padding-block: clamp(56px, 13svh, 140px) 48px;
 }
-.home-main.is-animated .hero { min-height: calc(100svh + clamp(150px, 32svh, 300px)); }
 .hero-copy { max-width: 435px; width: 39%; }
 .hero .eyebrow { color: #c5ddff; }
 .hero .eyebrow::before { background: currentColor; }
@@ -234,20 +232,6 @@ p { text-wrap: pretty; }
   width: 100%;
   height: auto;
   transform: rotate(var(--angle, 0deg)) scale(var(--scale, 1));
-}
-.reaction-molecule span {
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 2px);
-  transform: translateX(-50%);
-  padding: 2px 5px;
-  border-radius: 4px;
-  background: #142941b8;
-  color: #f4f8ff;
-  font-size: clamp(.85rem, 1.65vw, 1.24rem);
-  font-weight: 650;
-  line-height: 1;
-  opacity: var(--label-opacity, 1);
 }
 .reaction-site {
   position: absolute;
@@ -397,6 +381,10 @@ p { text-wrap: pretty; }
   .hero-affiliation, .hero-summary { margin-top: 9px; }
   .hero-summary { font-size: .95rem; line-height: 1.48; }
   .hero .actions { margin-top: 12px; }
+}
+
+@media (min-height: 1250px) {
+  .home-main { min-height: calc(100svh + 38px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

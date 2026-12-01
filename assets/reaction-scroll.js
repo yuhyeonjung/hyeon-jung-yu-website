@@ -1,5 +1,4 @@
 const home = document.querySelector('.home-main');
-const researchHeading = home.querySelector('#home-research-title');
 const scene = home.querySelector('.reaction-scene');
 const nitrogen = scene.querySelector('.reaction-nitrogen');
 const ammonia = scene.querySelector('.reaction-ammonia');
@@ -25,25 +24,23 @@ function place(molecule, x, y, angle, scale, opacity) {
 }
 
 function draw() {
-  const researchTop = window.scrollY + researchHeading.getBoundingClientRect().top;
-  const animationEnd = Math.max(1, researchTop - document.documentElement.clientHeight * .9);
-  const progress = clamp(window.scrollY / animationEnd);
+  const page = document.documentElement;
+  const scrollRange = page.scrollHeight - page.clientHeight;
+  const progress = scrollRange > 0 ? clamp(window.scrollY / scrollRange) : 1;
 
   const approach = ease(.02, .43, progress);
   const orient = ease(.14, .43, progress);
   const adsorbed = ease(.32, .43, progress) * (1 - ease(.59, .72, progress));
-  const release = ease(.60, .94, progress);
+  const release = ease(.60, 1, progress);
 
   // Coordinates use percentages of the uncropped Blender camera frame.
   const initialX = narrowLayout.matches ? 22.5 : 46;
   const initialY = narrowLayout.matches ? 27 : 20;
   place(nitrogen, mix(initialX, 53.3, approach), mix(initialY, 43.7, approach) + 4 * Math.sin(Math.PI * approach),
     101 * orient, mix(1, .88, orient), 1 - ease(.54, .64, progress));
-  nitrogen.style.setProperty('--label-opacity', 1 - ease(.18, .34, progress));
 
   place(ammonia, mix(54, 81.3, release), mix(47.6, 27.4, release) + 3.6 * Math.sin(Math.PI * release),
     -27 * (1 - release), mix(.76, 1, release), ease(.55, .66, progress));
-  ammonia.style.setProperty('--label-opacity', ease(.69, .91, progress));
 
   site.style.opacity = .64 * adsorbed;
   bond.style.opacity = adsorbed * (1 - ease(.54, .63, progress));
@@ -63,7 +60,6 @@ function scheduleDraw() {
 
 function syncMotionPreference() {
   const enabled = assetsReady && !reducedMotion.matches;
-  home.classList.toggle('is-animated', enabled);
   scene.hidden = !enabled;
   if (enabled) draw();
 }
