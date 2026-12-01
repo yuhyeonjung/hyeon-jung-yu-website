@@ -1,5 +1,6 @@
 const track = document.querySelector('.reaction-track');
-const hero = track.closest('.hero');
+const panel = track.querySelector('.hero-panel');
+const copy = panel.querySelector('.hero-copy');
 const figure = track.querySelector('.hero-figure');
 const scene = figure.querySelector('.reaction-scene');
 const hint = figure.querySelector('.reaction-hint');
@@ -26,10 +27,14 @@ function place(molecule, x, y, angle, scale, opacity) {
 }
 
 function draw() {
-  const stickyTop = Number.parseFloat(getComputedStyle(figure).top);
+  const figureIsSticky = getComputedStyle(figure).position === 'sticky';
+  const anchor = figureIsSticky ? figure : panel;
+  const precedingHeight = figureIsSticky ? copy.offsetHeight : 0;
+  const stickyTop = Number.parseFloat(getComputedStyle(anchor).top);
+  const anchorStart = track.getBoundingClientRect().top + precedingHeight;
   const leadIn = Math.min(80, document.documentElement.clientHeight * .12);
-  const travel = track.offsetHeight - figure.offsetHeight;
-  const progress = clamp((stickyTop + leadIn - track.getBoundingClientRect().top) / (travel + leadIn));
+  const travel = track.offsetHeight - precedingHeight - anchor.offsetHeight;
+  const progress = clamp((stickyTop + leadIn - anchorStart) / (travel + leadIn));
 
   const approach = ease(.02, .43, progress);
   const orient = ease(.14, .43, progress);
@@ -37,7 +42,7 @@ function draw() {
   const release = ease(.60, .94, progress);
 
   // Coordinates use percentages of the uncropped Blender camera frame.
-  place(nitrogen, mix(18.7, 53.3, approach), mix(28, 43.7, approach) + 4 * Math.sin(Math.PI * approach),
+  place(nitrogen, mix(22.5, 53.3, approach), mix(27, 43.7, approach) + 4 * Math.sin(Math.PI * approach),
     101 * orient, mix(1, .88, orient), 1 - ease(.54, .64, progress));
   nitrogen.style.setProperty('--label-opacity', 1 - ease(.18, .34, progress));
 
@@ -64,7 +69,6 @@ function scheduleDraw() {
 function syncMotionPreference() {
   const enabled = assetsReady && !reducedMotion.matches;
   track.classList.toggle('is-animated', enabled);
-  hero.classList.toggle('is-animated', enabled);
   scene.hidden = !enabled;
   hint.hidden = !enabled;
   if (enabled) draw();
