@@ -158,11 +158,13 @@ p { text-wrap: pretty; }
 
 .hero {
   display: grid;
-  grid-template-columns: .88fr 1.12fr;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
   gap: 48px;
   align-items: center;
   padding-block: 49px 53px;
 }
+.hero.is-animated { align-items: start; }
+.hero.is-animated .hero-copy { position: sticky; top: clamp(28px, 10svh, 94px); padding-top: 31px; }
 .hero-copy { padding-block: 8px; }
 .eyebrow {
   display: flex;
@@ -201,9 +203,67 @@ p { text-wrap: pretty; }
   min-width: 0;
   background: #e9eff9;
 }
-.hero-figure img { width: 100%; aspect-ratio: 1.36; object-fit: cover; object-position: center; }
+.reaction-track { min-width: 0; }
+.reaction-track.is-animated::after {
+  content: "";
+  display: block;
+  height: clamp(270px, 48svh, 430px);
+}
+.reaction-track.is-animated .hero-figure {
+  position: sticky;
+  top: clamp(8px, 5svh, 48px);
+  max-width: max(240px, calc(150svh - 125px));
+  margin-inline: auto;
+}
+.reaction-frame { position: relative; aspect-ratio: 3 / 2; }
+.reaction-poster, .reaction-support { width: 100%; height: auto; }
+.reaction-scene { position: absolute; inset: 0; pointer-events: none; }
+.reaction-molecule {
+  position: absolute;
+  width: var(--sprite-width);
+  transform: translate(-50%, -50%);
+}
+.reaction-nitrogen { --sprite-width: 13.02%; }
+.reaction-ammonia { --sprite-width: 12.11%; }
+.reaction-molecule img {
+  width: 100%;
+  height: auto;
+  transform: rotate(var(--angle, 0deg)) scale(var(--scale, 1));
+}
+.reaction-molecule span {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 2px);
+  transform: translateX(-50%);
+  color: #173c6c;
+  font-size: clamp(.85rem, 1.65vw, 1.24rem);
+  font-weight: 650;
+  line-height: 1;
+  opacity: var(--label-opacity, 1);
+}
+.reaction-site {
+  position: absolute;
+  top: 56%;
+  left: 54.1%;
+  width: 10%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, #f8a473a8, #f8a47300 69%);
+}
+.reaction-bond {
+  position: absolute;
+  top: 50.7%;
+  left: 53.9%;
+  width: .64%;
+  height: 4.6%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #9c624f, #c27d69, #915548);
+  transform: rotate(-7deg);
+}
 .hero-figure figcaption {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
   gap: 8px;
   align-items: center;
   padding: 10px 15px;
@@ -213,14 +273,7 @@ p { text-wrap: pretty; }
   font-size: .8rem;
   line-height: 1.4;
 }
-.hero-figure figcaption::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  flex: 0 0 auto;
-  border: 1px solid var(--blue);
-  border-radius: 50%;
-}
+.reaction-hint { color: var(--blue); font-weight: 650; }
 
 .home-section { padding-block: 35px 40px; border-top: 1px solid var(--line); }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
@@ -288,7 +341,6 @@ p { text-wrap: pretty; }
   .site-nav { gap: 19px; }
   .hero { gap: 31px; }
   .hero h1 { font-size: clamp(3.05rem, 7.6vw, 4.8rem); }
-  .hero-figure img { aspect-ratio: 1.18; }
   .interest-grid { gap: 12px; }
   .interest { padding-inline: 16px; }
 }
@@ -301,12 +353,13 @@ p { text-wrap: pretty; }
   .site-nav a[aria-current]::after { bottom: 1px; }
   .hero { grid-template-columns: 1fr; gap: 27px; padding-block: 28px 34px; }
   .hero-copy { padding: 0; }
+  .hero.is-animated .hero-copy { position: static; padding-top: 0; }
   .hero h1 { font-size: clamp(3.2rem, 10.6vw, 4.6rem); }
   .hero h1 span { display: inline; }
   .hero-affiliation { margin-top: 13px; }
   .hero-summary { margin-top: 14px; }
   .actions { margin-top: 17px; }
-  .hero-figure img { aspect-ratio: 1.45; }
+  .reaction-track.is-animated::after { height: clamp(270px, 43svh, 360px); }
   .home-section { padding-block: 26px 29px; }
   .section-head { margin-bottom: 16px; }
   .interest-grid { grid-template-columns: 1fr; }
@@ -322,6 +375,11 @@ p { text-wrap: pretty; }
   .wrap { width: calc(100% - 30px); }
   .site-nav { gap: 0 12px; }
   .section-head { flex-wrap: wrap; gap: 6px; }
+}
+
+@media (max-height: 520px) {
+  .hero.is-animated { padding-bottom: 28px; }
+  .reaction-track.is-animated .hero-figure { max-width: max(220px, calc(150svh - 185px)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
