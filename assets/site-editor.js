@@ -121,21 +121,35 @@ function editText(element, key, label, multiline) {
   return wrapper;
 }
 
-const activityDateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
+const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
 
 function editDate(element, key) {
   const { wrapper, input } = labelledInput(element.dataset.editDate, '');
+  const sortOnly = element.hasAttribute('data-edit-item');
+  const displayLabel = element.dataset.editText;
+  const display = displayLabel ? editText(element, key, displayLabel, false) : null;
   input.type = 'date';
   input.value = element.dataset.sortDate || '';
-  if (element.textContent && !input.value) {
-    wrapper.append(node('small', '', '현재 표시되는 날짜 ' + element.textContent));
+  const currentDate = element.dataset.sortDate;
+  const hint = node('small', '', currentDate === 'present' ? '현재 진행 중' : '현재 정렬 기준 ' + currentDate);
+  if (currentDate && !input.value) {
+    wrapper.append(hint);
   }
   input.addEventListener('change', () => {
+    const previous = element.dataset.sortDate || '';
+    const previousDate = new Date(previous);
+    const wasFormatted = /^\d{4}-\d{2}-\d{2}$/.test(previous) &&
+      !Number.isNaN(previousDate.getTime()) && element.textContent === dateFormat.format(previousDate);
     element.dataset.sortDate = input.value;
-    element.textContent = input.value ? activityDateFormat.format(input.valueAsDate) : '';
+    if (!sortOnly && (!display || !element.textContent.trim() || wasFormatted)) {
+      element.textContent = input.value ? dateFormat.format(input.valueAsDate) : '';
+      if (display) display.querySelector('input').value = element.textContent;
+    }
+    if (element.hasAttribute('data-hide-empty-date')) element.hidden = !input.value;
+    hint.hidden = true;
     dirty(key);
   });
-  return wrapper;
+  return display ? [wrapper, display] : [wrapper];
 }
 
 function editLink(element, key) {
@@ -236,13 +250,15 @@ function editMedia(figure, key) {
 }
 
 function appendFields(container, entry, key) {
-  for (const field of entry.querySelectorAll('[data-edit-text], [data-edit-detail], [data-edit-url], [data-edit-media], [data-edit-date]')) {
+  const fields = [...entry.querySelectorAll('[data-edit-text], [data-edit-detail], [data-edit-url], [data-edit-media], [data-edit-date]')];
+  if (entry.hasAttribute('data-edit-date')) fields.unshift(entry);
+  for (const field of fields) {
     if (field.hasAttribute('data-edit-media')) {
       container.append(editMedia(field, key));
       continue;
     }
     if (field.hasAttribute('data-edit-date')) {
-      container.append(editDate(field, key));
+      container.append(...editDate(field, key));
       continue;
     }
     const label = field.dataset.editText || field.dataset.editDetail;
@@ -284,7 +300,7 @@ function listEditor(list, key) {
   });
   panel.append(node('h2', '', title));
   if (list.hasAttribute('data-sort-by-date')) {
-    panel.append(node('p', '', '게시하면 활동 날짜가 최신인 항목부터 표시됩니다.'));
+    panel.append(node('p', '', '게시하면 날짜가 최신인 항목부터 표시됩니다.'));
   }
   panel.append(entries, add);
   return panel;
@@ -319,8 +335,8 @@ async function showPage() {
 
 function publicCopy(item) {
   item.removeAttribute('data-edit-item');
-  const edits = ['data-edit-text', 'data-edit-detail', 'data-edit-url'];
-  for (const child of item.querySelectorAll(edits.map((name) => '[' + name + ']').join(','))) {
+  const edits = ['data-edit-text', 'data-edit-detail', 'data-edit-url', 'data-edit-date', 'data-sort-date', 'data-hide-empty-date'];
+  for (const child of [item, ...item.querySelectorAll(edits.map((name) => '[' + name + ']').join(','))]) {
     for (const name of edits) child.removeAttribute(name);
   }
   return item;
@@ -369,7 +385,7 @@ function sortDatedLists(page) {
     const template = list.querySelector(':scope > template');
     const entries = [...list.querySelectorAll(':scope > [data-edit-item]')].map((item) => ({
       item,
-      date: item.querySelector('[data-sort-date]')?.dataset.sortDate || '',
+      date: item.dataset.sortDate || item.querySelector('[data-sort-date]')?.dataset.sortDate || '',
     }));
     const sorted = [...entries].sort((a, b) => b.date.localeCompare(a.date));
     if (sorted.every((entry, index) => entry === entries[index])) continue;
@@ -382,10 +398,10 @@ async function publishChanges(current) {
   if (head.object.sha !== current.base) {
     throw new Error('다른 변경사항이 먼저 게시되었습니다. 편집 화면을 다시 열어 최신 내용을 불러온 뒤 수정해 주세요.');
   }
+  for (const key of current.dirty) sortDatedLists(await pageDocument(current, key));
   await mirrorHomeLists(current);
   const updated = await Promise.all([...current.dirty].map(async (key) => {
     const page = await pageDocument(current, key);
-    sortDatedLists(page);
     return {
       path: key + '.html',
       mode: '100644',
